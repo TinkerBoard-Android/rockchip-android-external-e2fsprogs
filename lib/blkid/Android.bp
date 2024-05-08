@@ -41,7 +41,27 @@ cc_library {
         windows: {
             enabled: true,
         },
+        //------rk-code---------
+        android: {
+            local_include_dirs: [
+                "libiconv/include/iconv.h",
+            ],
+            static_libs: [
+                "libiconv-1.16"
+            ],
+            cflags: [
+                "-DUSING_ICONV",
+            ],
+        }
+        //----------------------
     },
+
+    //------rk-code---------
+    cflags: [
+        "-Wno-error=pointer-sign",
+        "-Wno-unused-variable",
+    ],
+    //----------------------
 
     header_libs: ["libext2-headers"],
     export_include_dirs: ["."],
